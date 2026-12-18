@@ -37,7 +37,7 @@ export function ServicePage() {
     >
       {/* Header */}
       <div className="max-w-2xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8]/15 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8]/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7]">
           <Wrench className="h-3.5 w-3.5" />
           ibig-service ·{' '}
           <Star className="inline h-3 w-3 fill-[#0284C7] text-[#0284C7]" /> 4.9 в 2ГИС
@@ -64,7 +64,7 @@ export function ServicePage() {
 
           <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/14 px-3 py-1 font-mono text-[10.5px] text-[#7DD3FC]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/14 px-3 py-1 font-mono text-[11px] text-[#7DD3FC]">
                 <Smartphone className="h-3.5 w-3.5" />
                 Подменный iPhone бесплатно
               </span>
@@ -114,7 +114,7 @@ export function ServicePage() {
       <RevealSection className="mt-10 sm:mt-14">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#632BF0]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#632BF0]">
               Прайс-лист ремонта · КТК GALAXY, 3 этаж
             </span>
             <h2 className="mt-1 font-display text-[21px] font-semibold tracking-[-0.02em] text-[#0F1117] sm:text-[26px]">
@@ -150,10 +150,10 @@ export function ServicePage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#632BF0]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#632BF0]">
+                  <span className="rounded-full bg-[#632BF0]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#632BF0]">
                     {item.device}
                   </span>
-                  <span className="font-mono text-[10.5px] text-[#64687A]">
+                  <span className="font-mono text-[11px] text-[#64687A]">
                     {item.time}
                   </span>
                 </div>
@@ -187,7 +187,7 @@ export function ServicePage() {
       {/* In-Store Setup & Protection Services */}
       <RevealSection className="mt-10 sm:mt-14">
         <div>
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#632BF0]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#632BF0]">
             Готовый к работе гаджет за 15 минут
           </span>
           <h2 className="mt-1 font-display text-[20px] font-semibold tracking-[-0.02em] text-[#0F1117] sm:text-[25px]">
@@ -205,10 +205,10 @@ export function ServicePage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#632BF0]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#632BF0]">
+                  <span className="rounded-full bg-[#632BF0]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#632BF0]">
                     {srv.tag}
                   </span>
-                  <span className="font-mono text-[10px] text-[#64687A]">
+                  <span className="font-mono text-[11px] text-[#64687A]">
                     {srv.duration}
                   </span>
                 </div>
@@ -223,7 +223,7 @@ export function ServicePage() {
                 <span className="tabular-nums font-display text-[14px] font-bold text-[#0F1117]">
                   {formatPrice(srv.price)}
                 </span>
-                <span className="font-mono text-[10px] text-[#64687A]">
+                <span className="font-mono text-[11px] text-[#64687A]">
                   в магазине
                 </span>
               </div>

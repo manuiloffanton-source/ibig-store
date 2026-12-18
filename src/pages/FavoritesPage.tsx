@@ -31,7 +31,7 @@ export function FavoritesPage() {
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.15em] text-[#632BF0]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-[#632BF0]">
             <Heart className="h-3.5 w-3.5 fill-[#632BF0]" />
             Сохранённые устройства
           </span>
@@ -77,7 +77,7 @@ export function FavoritesPage() {
             <h2 className="font-display text-[19px] font-semibold text-[#0F1117]">
               Часто добавляют в избранное
             </h2>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-5 lg:grid-cols-3">
               {PRODUCTS.slice(0, 3).map((p) => (
                 <ProductCard key={p.id} product={p} compact />
               ))}
@@ -89,7 +89,7 @@ export function FavoritesPage() {
           {/* Summary Action Bar */}
           <div className="mt-5 flex flex-col gap-3 rounded-[24px] bg-[#0B0D14] p-4 text-white shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7DD3FC]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7DD3FC]">
                 Отложено товаров: {savedProducts.length} · за наличные
               </span>
               <AnimatedPrice
@@ -113,7 +113,7 @@ export function FavoritesPage() {
           {/* Saved Products Grid */}
           <motion.div
             layout
-            className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
+            className="mt-5 grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-5 lg:grid-cols-3"
           >
             <AnimatePresence mode="popLayout">
               {savedProducts.map((product) => (

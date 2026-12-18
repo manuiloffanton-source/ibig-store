@@ -2,28 +2,32 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Heart, Plus } from 'lucide-react'
-import {
-  calcFinboxMonthly,
-  formatPrice,
-  type Product,
-} from '../data/catalog'
+import { formatPrice, type Product } from '../data/catalog'
 import { useStore } from '../context/StoreContext'
-import { EASE_EDITORIAL, SPRING_BOUNCE, SPRING_SNAPPY } from '../lib/motion'
+import { APPLE_EASE, EASE_EDITORIAL, SPRING_BOUNCE, SPRING_SNAPPY } from '../lib/motion'
 
 interface ProductCardProps {
   product: Product
   compact?: boolean
 }
 
-export function ProductCard({ product, compact = false }: ProductCardProps) {
+const CARD_STUDIO_GRADIENTS: Record<string, [string, string]> = {
+  'iphone-18-pro-max': ['#EFEEE9', '#EEEFE9'],
+  'macbook-pro-14-m5': ['#ECEBE7', '#EDEDE9'],
+  'dyson-airstrait-ht01': ['#DAD2C8', '#EFECE5'],
+  'apple-watch-ultra-4': ['#EFEEE9', '#EEEEE9'],
+  'ps5-slim': ['#D4D0C8', '#ECEDE7'],
+  'steam-deck-oled': ['#D6D6D1', '#EBEBE7'],
+}
+
+export function ProductCard({ product }: ProductCardProps) {
   const { addToCart, favorites, toggleFavorite } = useStore()
   const [colorIdx, setColorIdx] = useState(0)
   const [justAdded, setJustAdded] = useState(false)
 
   const activeColor = product.colors[colorIdx] ?? product.colors[0]
   const isFav = favorites.includes(product.id)
-  const monthlyFrom = calcFinboxMonthly(product.regularPrice, 12)
-  const inStockCount = product.stock.filter((s) => s.inStock).length
+  const [studioTop, studioBot] = CARD_STUDIO_GRADIENTS[product.id] ?? ['#EFEEE9', '#EEEEE9']
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -61,63 +65,84 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
 
   const badgeClass =
     product.badge?.tone === 'violet'
-      ? 'bg-ibig-gradient text-white shadow-[0_4px_12px_rgba(99,43,240,0.3)]'
+      ? 'bg-ibig-gradient text-white shadow-[0_4px_12px_rgba(99,43,240,0.28)]'
       : product.badge?.tone === 'graphite'
-        ? 'bg-[#0F1117] text-white'
+        ? 'bg-[#0F1117]/90 text-white backdrop-blur-xs'
         : product.badge?.tone === 'emerald'
           ? 'bg-[#16A34A] text-white'
-          : 'bg-white/92 text-[#0F1117] shadow-xs backdrop-blur-xs'
+          : 'bg-white/90 text-[#0F1117] shadow-2xs backdrop-blur-xs'
 
   return (
     <motion.article
       layout
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.985 }}
       transition={SPRING_SNAPPY}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-[#0F1117]/[0.07] bg-white shadow-[0_3px_14px_rgba(15,17,23,0.035)] transition-shadow duration-300 hover:border-[#632BF0]/25 hover:shadow-[0_18px_38px_rgba(99,43,240,0.1)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-[#0F1117]/[0.07] bg-white shadow-[0_4px_18px_rgba(15,17,23,0.04)] transition-shadow duration-300 hover:border-[#632BF0]/24 hover:shadow-[0_18px_36px_rgba(99,43,240,0.09)] sm:rounded-[26px]"
     >
       <Link
         to={`/product/${product.slug}`}
         className="flex flex-1 flex-col focus:outline-none"
       >
-        {/* Studio Image Plinth */}
-        <div className="relative aspect-square w-full overflow-hidden bg-[#F2F1ED]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.img
+        {/* Expansive Seamless Studio Image Plinth (Clean, Uncropped, Zero Bottom Clutter) */}
+        <div
+          className="relative aspect-[4/4.35] w-full overflow-hidden"
+          style={{
+            backgroundImage: `linear-gradient(180deg, ${studioTop} 0%, ${studioBot} 100%)`,
+          }}
+        >
+          {/* Subtle overhead gallery track-light sheen */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10"
+            style={{
+              background:
+                'radial-gradient(ellipse 84% 52% at 50% 0%, rgba(255,255,255,0.52) 0%, transparent 66%)',
+            }}
+          />
+
+          {/* Continuous Cross-Dissolve Color Image Layer (no blank flash, zero rectangle edge!) */}
+          <AnimatePresence initial={false}>
+            <motion.div
               key={activeColor.id}
-              src={activeColor.image}
-              alt={`${product.name} — ${activeColor.name}`}
-              loading="lazy"
-              decoding="async"
-              style={
-                activeColor.imageFilter
-                  ? { filter: activeColor.imageFilter }
-                  : undefined
-              }
-              initial={{ opacity: 0.35, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0.35, scale: 1.03 }}
-              transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-            />
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.34, ease: APPLE_EASE }}
+              className="absolute inset-0 flex items-center justify-center px-1 pb-1 pt-5 sm:px-2 sm:pt-6"
+            >
+              <img
+                src={activeColor.image}
+                alt={`${product.name} — ${activeColor.name}`}
+                loading="lazy"
+                decoding="async"
+                style={
+                  activeColor.imageFilter
+                    ? { filter: activeColor.imageFilter }
+                    : undefined
+                }
+                className="ibig-stage-feather aspect-square h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+              />
+            </motion.div>
           </AnimatePresence>
 
+          {/* Compact Top-Left Editorial Badge */}
           {product.badge && (
             <span
-              className={`absolute left-3 top-3 inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] ${badgeClass}`}
+              className={`absolute left-2.5 top-2.5 z-20 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold leading-tight sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 ${badgeClass}`}
             >
               {product.badge.text}
             </span>
           )}
 
-          {/* Wishlist Button with Spring Pop */}
+          {/* Tactile Wishlist Button */}
           <motion.button
             type="button"
-            whileTap={{ scale: 0.78 }}
+            whileTap={{ scale: 0.8 }}
             transition={SPRING_BOUNCE}
             onClick={handleFav}
             aria-label={isFav ? 'Убрать из избранного' : 'В избранное'}
-            className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/88 text-[#0F1117] shadow-xs backdrop-blur-xs transition-colors hover:bg-white"
+            className="absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/86 text-[#0F1117] shadow-2xs backdrop-blur-sm transition-colors hover:bg-white sm:right-2.5 sm:top-2.5"
           >
             <Heart
               className={`h-4 w-4 transition-colors ${
@@ -125,147 +150,133 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
               }`}
             />
           </motion.button>
-
-          {/* Live Stock Badge */}
-          <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium text-[#0F1117]/85 backdrop-blur-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
-            <span>{inStockCount === 2 ? 'GALAXY · FORUM' : 'КТК GALAXY'}</span>
-          </div>
         </div>
 
-        {/* Product Details */}
-        <div className={`flex flex-1 flex-col ${compact ? 'p-3.5' : 'p-4'}`}>
-          {product.colors.length > 1 && (
-            <div
-              className="mb-2.5 flex items-center gap-1.5"
-              onClick={(e) => e.preventDefault()}
-            >
-              {product.colors.map((color, idx) => {
-                const active = idx === colorIdx
-                return (
-                  <button
-                    key={color.id}
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      e.stopPropagation()
-                      setColorIdx(idx)
-                    }}
-                    title={color.name}
-                    aria-label={`Цвет ${color.name}`}
-                    className={`relative flex h-5 w-5 items-center justify-center rounded-full transition-transform ${
-                      active ? 'scale-108' : 'opacity-80 hover:opacity-100'
-                    }`}
-                  >
-                    <span
-                      className="h-3.5 w-3.5 rounded-full border border-black/15 shadow-inner"
-                      style={{ backgroundColor: color.hex }}
+        {/* Minimalist Storefront Info Block — Equal Height Guaranteed Across Every Row */}
+        <div className="flex flex-1 flex-col p-2.5 min-[375px]:p-3.5 sm:p-4">
+          {/* Uniform Color Swatch Row (always reserved so every row aligns cleanly) */}
+          <div
+            className="mb-2 flex h-5 items-center gap-1.5"
+            onClick={(e) => e.preventDefault()}
+          >
+            {product.colors.map((color, idx) => {
+              const active = idx === colorIdx
+              return (
+                <button
+                  key={color.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    setColorIdx(idx)
+                  }}
+                  title={color.name}
+                  aria-label={`Цвет ${color.name}`}
+                  className={`relative flex h-5 w-5 items-center justify-center rounded-full transition-transform ${
+                    active ? 'scale-105' : 'opacity-78 hover:opacity-100'
+                  }`}
+                >
+                  <span
+                    className="h-3.5 w-3.5 rounded-full border border-black/15 shadow-inner"
+                    style={{ backgroundColor: color.hex }}
+                  />
+                  {active && (
+                    <motion.span
+                      layoutId={`swatch-ring-${product.id}`}
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-full border-[1.75px] border-[#632BF0]"
                     />
-                    {active && (
-                      <motion.span
-                        layoutId={`swatch-ring-${product.id}`}
-                        transition={SPRING_SNAPPY}
-                        className="absolute inset-0 rounded-full border-[1.75px] border-[#632BF0]"
-                      />
-                    )}
-                  </button>
-                )
-              })}
-              <span
-                className={`ml-1 truncate text-[11px] text-[#64687A] ${
-                  compact ? 'hidden sm:inline' : ''
-                }`}
-              >
-                {activeColor.name}
-              </span>
-            </div>
-          )}
+                  )}
+                </button>
+              )
+            })}
+            <span className="ml-1 hidden truncate text-[11.5px] text-[#64687A] sm:inline">
+              {activeColor.name}
+            </span>
+          </div>
 
-          <span className="truncate font-mono text-[10px] uppercase tracking-[0.11em] text-[#64687A]">
-            {product.brand} · {product.configs[0].label}
-          </span>
-
-          <h3 className="mt-1 font-display text-[13px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#0F1117] sm:text-[15px]">
+          {/* Balanced Unclipped Title (identical 2-line height rhythm) */}
+          <h3 className="min-h-[2.55em] font-display text-[12.5px] font-semibold leading-[1.26] tracking-[-0.025em] text-[#0F1117] [text-wrap:balance] min-[375px]:text-[13.5px] sm:text-[15px]">
             {product.shortName}
           </h3>
 
-          {!compact && (
-            <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[#64687A]">
-              {product.tagline}
-            </p>
-          )}
+          {/* Single Quiet Configuration & Availability Cue */}
+          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#64687A]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]" />
+            <span className="truncate">{product.configs[0].label}</span>
+          </div>
 
-          <div className="mt-auto flex items-end justify-between gap-2 pt-3.5">
-            <div className="min-w-0">
+          {/* Expressive Price + 1-Tap Quick-Add (flawless from 320px to 430px!) */}
+          <div className="mt-auto pt-3">
+            {/* Full-width discount strip above price+button so 320px never wraps ₽ */}
+            <div className="flex min-h-[16px] items-center gap-1.5">
               {product.regularPrice > product.cashPrice && (
-                <div className="flex items-center gap-1.5">
-                  <span className="tabular-nums text-[11px] text-[#64687A] line-through">
+                <>
+                  <span className="tabular-nums whitespace-nowrap text-[11px] text-[#64687A] line-through">
                     {formatPrice(product.regularPrice)}
                   </span>
                   {product.discountPercent && (
-                    <span className="font-mono text-[10px] font-bold text-[#632BF0]">
+                    <span className="whitespace-nowrap font-mono text-[11px] font-bold text-[#632BF0]">
                       −{product.discountPercent}%
                     </span>
                   )}
-                </div>
+                </>
               )}
-              <div className="tabular-nums text-[16px] font-bold tracking-[-0.02em] text-[#0F1117] sm:text-[18px]">
-                {formatPrice(product.cashPrice)}
-              </div>
-              <div className="mt-0.5 font-mono text-[10px] text-[#64687A]">
-                FINBOX от {new Intl.NumberFormat('ru-RU').format(monthlyFrom)} ₽/мес
-              </div>
             </div>
 
-            {/* 1-Tap Cart Button with Spring Ripple Burst */}
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.84 }}
-              transition={SPRING_BOUNCE}
-              onClick={handleQuickAdd}
-              aria-label={`Добавить ${product.shortName} в корзину`}
-              className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${
-                justAdded
-                  ? 'bg-[#16A34A] text-white shadow-[0_6px_16px_rgba(22,163,74,0.38)]'
-                  : 'bg-[#0F1117] text-white hover:bg-[#632BF0]'
-              }`}
-            >
-              <AnimatePresence>
-                {justAdded && (
-                  <motion.span
-                    initial={{ scale: 0.9, opacity: 0.85 }}
-                    animate={{ scale: 1.65, opacity: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
-                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#38BDF8]"
-                  />
-                )}
-              </AnimatePresence>
+            <div className="mt-0.5 flex items-center justify-between gap-1.5">
+              <div className="min-w-0 tabular-nums whitespace-nowrap font-sans text-[15.5px] font-bold tracking-[-0.03em] text-[#0F1117] min-[375px]:text-[17px] sm:text-[19px]">
+                {formatPrice(product.cashPrice)}
+              </div>
 
-              <AnimatePresence mode="wait" initial={false}>
+              {/* 1-Tap Cart Button with Crisp White Checkmark & Spring Ripple Burst */}
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.84 }}
+                transition={SPRING_BOUNCE}
+                onClick={handleQuickAdd}
+                aria-label={`Добавить ${product.shortName} в корзину`}
+                className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-colors min-[360px]:h-9 min-[360px]:w-9 min-[390px]:h-10 min-[390px]:w-10 ${
+                  justAdded
+                    ? 'bg-[#16A34A] shadow-[0_6px_16px_rgba(22,163,74,0.36)]'
+                    : 'bg-[#0F1117] hover:bg-[#632BF0]'
+                }`}
+              >
+                <AnimatePresence>
+                  {justAdded && (
+                    <motion.span
+                      initial={{ scale: 0.9, opacity: 0.85 }}
+                      animate={{ scale: 1.6, opacity: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
+                      className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#38BDF8]"
+                    />
+                  )}
+                </AnimatePresence>
+
                 {justAdded ? (
                   <motion.span
                     key="check"
-                    initial={{ scale: 0.3, opacity: 0, rotate: -40 }}
-                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
                     transition={SPRING_BOUNCE}
+                    className="flex items-center justify-center text-white"
                   >
-                    <Check className="h-4.5 w-4.5" strokeWidth={2.7} />
+                    <Check className="h-4 w-4 text-white" strokeWidth={3} />
                   </motion.span>
                 ) : (
                   <motion.span
                     key="plus"
-                    initial={{ scale: 0.5, opacity: 0 }}
+                    initial={{ scale: 0.7, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
                     transition={SPRING_SNAPPY}
+                    className="flex items-center justify-center text-white"
                   >
-                    <Plus className="h-4.5 w-4.5" strokeWidth={2.4} />
+                    <Plus className="h-4 w-4 text-white" strokeWidth={2.5} />
                   </motion.span>
                 )}
-              </AnimatePresence>
-            </motion.button>
+              </motion.button>
+            </div>
           </div>
         </div>
       </Link>

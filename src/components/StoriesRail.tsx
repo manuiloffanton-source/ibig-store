@@ -5,6 +5,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { STORY_HIGHLIGHTS } from '../data/catalog'
 import { EASE_EDITORIAL, SHEET_BACKDROP, SPRING_SNAPPY } from '../lib/motion'
 import { useScrollLock } from '../lib/useScrollLock'
+import { ModalPortal } from './ModalPortal'
 
 const STORY_DURATION_MS = 5800
 
@@ -62,8 +63,8 @@ export function StoriesRail() {
 
   return (
     <>
-      {/* Tactile Instagram-Style Highlights Bar */}
-      <div className="mb-2.5 flex gap-2.5 overflow-x-auto py-0.5 no-scrollbar sm:mb-3 sm:gap-3">
+      {/* Tactile Instagram-Style Highlights Bar with Soft Edge Fade */}
+      <div className="rail-fade-right mb-2.5 flex gap-2.5 overflow-x-auto py-0.5 pr-6 no-scrollbar sm:mb-3 sm:gap-3">
         {STORY_HIGHLIGHTS.map((story, idx) => {
           const seen = seenIds.includes(story.id)
           return (
@@ -97,10 +98,16 @@ export function StoriesRail() {
         })}
       </div>
 
-      {/* Fullscreen Fluid Story Viewer Modal */}
-      <AnimatePresence>
-        {activeStory && activeIdx !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5">
+      {/* Fullscreen Fluid Story Viewer Modal (Portaled to document.body) */}
+      <ModalPortal>
+        <AnimatePresence>
+          {activeStory && activeIdx !== null && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeStory.title}
+              className="fixed inset-0 z-[65] flex items-center justify-center p-2.5 sm:p-5"
+            >
             <motion.div
               variants={SHEET_BACKDROP}
               initial="hidden"
@@ -184,7 +191,7 @@ export function StoriesRail() {
                       <div className="text-[12.5px] font-semibold leading-tight">
                         ibigstore.ru
                       </div>
-                      <div className="font-mono text-[10px] text-white/70">
+                      <div className="font-mono text-[11px] text-white/75">
                         {activeStory.badge}
                       </div>
                     </div>
@@ -230,7 +237,7 @@ export function StoriesRail() {
                 className="relative z-20 px-5 pb-6"
               >
                 <span
-                  className="inline-flex rounded-full px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white"
+                  className="inline-flex rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-white"
                   style={{
                     backgroundImage: `linear-gradient(120deg, ${activeStory.accentFrom}, ${activeStory.accentTo})`,
                   }}
@@ -257,6 +264,7 @@ export function StoriesRail() {
           </div>
         )}
       </AnimatePresence>
+      </ModalPortal>
     </>
   )
 }

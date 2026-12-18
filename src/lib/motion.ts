@@ -33,24 +33,21 @@ export const SPRING_VELVET: Transition = {
 export const PAGE_VARIANTS: Variants = {
   initial: {
     opacity: 0,
-    y: 18,
-    scale: 0.99,
+    y: 12,
   },
   animate: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.44,
+      duration: 0.38,
       ease: APPLE_EASE,
     },
   },
   exit: {
     opacity: 0,
-    y: -10,
-    scale: 0.994,
+    y: -8,
     transition: {
-      duration: 0.22,
+      duration: 0.2,
       ease: [0.4, 0, 1, 1],
     },
   },
@@ -61,20 +58,19 @@ export const STAGGER_CONTAINER: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.065,
-      delayChildren: 0.05,
+      staggerChildren: 0.055,
+      delayChildren: 0.04,
     },
   },
 }
 
 export const FADE_UP_ITEM: Variants = {
-  hidden: { opacity: 0, y: 22, scale: 0.97 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.52,
+      duration: 0.46,
       ease: APPLE_EASE,
     },
   },

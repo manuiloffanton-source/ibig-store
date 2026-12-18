@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { IBigLogo } from './IBigLogo'
+import { ModalPortal } from './ModalPortal'
 
 const APPLE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -33,8 +34,9 @@ export function SiteIntroVeil({ onComplete }: SiteIntroVeilProps) {
   }, [onComplete])
 
   return (
-    <AnimatePresence>
-      {visible && (
+    <ModalPortal>
+      <AnimatePresence>
+        {visible && (
         <motion.div
           key="site-intro-veil"
           initial={{ clipPath: 'inset(0% 0% 0% 0% round 0px)' }}
@@ -74,7 +76,7 @@ export function SiteIntroVeil({ onComplete }: SiteIntroVeilProps) {
               initial={{ opacity: 0, y: 8, letterSpacing: '0.32em' }}
               animate={{ opacity: 0.78, y: 0, letterSpacing: '0.2em' }}
               transition={{ duration: 0.65, delay: 0.18, ease: APPLE_EASE }}
-              className="mt-4 font-mono text-[10.5px] uppercase text-[#7DD3FC]"
+              className="mt-4 font-mono text-[11px] uppercase text-[#7DD3FC]"
             >
               Главный по Яблокам · Улан-Удэ
             </motion.div>
@@ -92,5 +94,6 @@ export function SiteIntroVeil({ onComplete }: SiteIntroVeilProps) {
         </motion.div>
       )}
     </AnimatePresence>
+    </ModalPortal>
   )
 }

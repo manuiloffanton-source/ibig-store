@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import {
@@ -18,6 +18,8 @@ import {
 } from '../data/catalog'
 import { ProductCard } from '../components/ProductCard'
 import { RevealSection } from '../components/RevealSection'
+import { ModalPortal } from '../components/ModalPortal'
+import { useScrollLock } from '../lib/useScrollLock'
 import { useStore } from '../context/StoreContext'
 import {
   BOTTOM_SHEET,
@@ -48,6 +50,17 @@ export function CatalogPage() {
   const [sortSheetOpen, setSortSheetOpen] = useState(false)
 
   const { favorites } = useStore()
+
+  useScrollLock(sortSheetOpen)
+
+  useEffect(() => {
+    if (!sortSheetOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSortSheetOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [sortSheetOpen])
 
   const handleCategoryChange = (next: CategoryId) => {
     setCategory(next)
@@ -111,7 +124,7 @@ export function CatalogPage() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#632BF0]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#632BF0]">
             Демо-витрина · {PRODUCTS.length} флагманских позиций
           </span>
           <h1 className="mt-1 font-display text-[24px] font-semibold tracking-[-0.03em] text-[#0F1117] sm:text-[34px]">
@@ -166,8 +179,8 @@ export function CatalogPage() {
               <span className="relative z-10 flex items-center gap-1.5">
                 {cat.label}
                 <span
-                  className={`font-mono text-[10px] ${
-                    active ? 'text-white/75' : 'text-[#64687A]'
+                  className={`font-mono text-[11px] ${
+                    active ? 'text-white/80' : 'text-[#64687A]'
                   }`}
                 >
                   {cat.count}
@@ -223,7 +236,7 @@ export function CatalogPage() {
             />
             Избранное
             {favorites.length > 0 && (
-              <span className="font-mono text-[10px]">({favorites.length})</span>
+              <span className="font-mono text-[11px]">({favorites.length})</span>
             )}
           </button>
         </div>
@@ -260,17 +273,18 @@ export function CatalogPage() {
       ) : (
         <motion.div
           layout
-          className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
+          className="mt-5 grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-5 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((product) => (
               <motion.div
                 key={product.id}
                 layout
-                initial={{ opacity: 0, scale: 0.95, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
                 transition={SPRING_SNAPPY}
+                className="h-full min-w-0"
               >
                 <ProductCard product={product} />
               </motion.div>
@@ -284,7 +298,7 @@ export function CatalogPage() {
         <div className="relative flex flex-col items-start justify-between gap-4 overflow-hidden rounded-[28px] bg-[#0F1117] p-5 text-white sm:flex-row sm:items-center sm:p-7">
           <div className="bg-obsidian-grid pointer-events-none absolute inset-0 opacity-65" />
           <div className="relative z-10">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#38BDF8]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.13em] text-[#38BDF8]">
               Полный ассортимент · 793+ позиции в 2ГИС
             </span>
             <h3 className="mt-1.5 font-display text-[18px] font-semibold tracking-[-0.02em] sm:text-[21px]">
@@ -306,86 +320,94 @@ export function CatalogPage() {
         </div>
       </RevealSection>
 
-      {/* Mobile Sort Bottom Sheet */}
-      <AnimatePresence>
-        {sortSheetOpen && (
-          <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-            <motion.div
-              variants={SHEET_BACKDROP}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              onClick={() => setSortSheetOpen(false)}
-              className="absolute inset-0 bg-[#0F1117]/55 backdrop-blur-[4px]"
-            />
-            <motion.div
-              variants={BOTTOM_SHEET}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              drag="y"
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.4 }}
-              onDragEnd={(_, info) => {
-                if (info.offset.y > 90) setSortSheetOpen(false)
-              }}
-              className="relative z-10 w-full max-w-md rounded-t-[28px] bg-[#F4F6FB] p-5 pb-safe shadow-2xl sm:rounded-[28px]"
+      {/* Mobile Sort Bottom Sheet (Portaled to document.body above BottomNav) */}
+      <ModalPortal>
+        <AnimatePresence>
+          {sortSheetOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Сортировка витрины"
+              className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-4"
             >
-              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#0F1117]/15 sm:hidden" />
-              <div className="flex items-center justify-between">
-                <h3 className="font-display text-[16px] font-semibold">
-                  Сортировка витрины
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setSortSheetOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="mt-4 space-y-2">
-                {SORT_OPTIONS.map((opt) => {
-                  const active = sort === opt.id
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => {
-                        setSort(opt.id)
-                        setSortSheetOpen(false)
-                      }}
-                      className={`flex w-full items-center justify-between rounded-2xl p-3.5 text-left transition-colors ${
-                        active
-                          ? 'bg-[#0F1117] text-white'
-                          : 'bg-white text-[#0F1117] hover:bg-white/80'
-                      }`}
-                    >
-                      <div>
-                        <div className="text-[14px] font-semibold">
-                          {opt.label}
+              <motion.div
+                variants={SHEET_BACKDROP}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                onClick={() => setSortSheetOpen(false)}
+                className="absolute inset-0 touch-none bg-[#0F1117]/58 backdrop-blur-[5px]"
+              />
+              <motion.div
+                variants={BOTTOM_SHEET}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                drag="y"
+                dragConstraints={{ top: 0, bottom: 0 }}
+                dragElastic={{ top: 0, bottom: 0.4 }}
+                onDragEnd={(_, info) => {
+                  if (info.offset.y > 90) setSortSheetOpen(false)
+                }}
+                className="relative z-10 w-full max-w-md rounded-t-[28px] bg-[#F4F6FB] p-5 pb-[max(24px,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px] sm:pb-6"
+              >
+                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#0F1117]/15 sm:hidden" />
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display text-[16px] font-semibold">
+                    Сортировка витрины
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setSortSheetOpen(false)}
+                    aria-label="Закрыть сортировку"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0F1117] shadow-2xs"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {SORT_OPTIONS.map((opt) => {
+                    const active = sort === opt.id
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setSort(opt.id)
+                          setSortSheetOpen(false)
+                        }}
+                        className={`flex w-full items-center justify-between rounded-2xl p-3.5 text-left transition-colors ${
+                          active
+                            ? 'bg-[#0F1117] text-white'
+                            : 'bg-white text-[#0F1117] hover:bg-white/80'
+                        }`}
+                      >
+                        <div>
+                          <div className="text-[14px] font-semibold">
+                            {opt.label}
+                          </div>
+                          <div
+                            className={`text-[12px] ${
+                              active ? 'text-white/68' : 'text-[#64687A]'
+                            }`}
+                          >
+                            {opt.desc}
+                          </div>
                         </div>
-                        <div
-                          className={`text-[11.5px] ${
-                            active ? 'text-white/65' : 'text-[#64687A]'
-                          }`}
-                        >
-                          {opt.desc}
-                        </div>
-                      </div>
-                      {active && (
-                        <span className="bg-ibig-gradient flex h-6 w-6 items-center justify-center rounded-full text-white">
-                          <Check className="h-3.5 w-3.5" />
-                        </span>
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                        {active && (
+                          <span className="bg-ibig-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white">
+                            <Check className="h-3.5 w-3.5" />
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
     </motion.div>
   )
 }

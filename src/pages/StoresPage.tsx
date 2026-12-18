@@ -58,7 +58,7 @@ export function StoresPage() {
 
           <div className="absolute bottom-5 left-5 right-5 flex flex-col gap-2 sm:bottom-7 sm:left-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/14 px-3 py-1 font-mono text-[10.5px] text-white backdrop-blur-md">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/14 px-3 py-1 font-mono text-[11px] text-white backdrop-blur-md">
                 <span
                   className={`h-2 w-2 rounded-full ${
                     status.open ? 'bg-[#4ADE80]' : 'bg-amber-400'
@@ -66,7 +66,7 @@ export function StoresPage() {
                 />
                 {status.label}
               </span>
-              <span className="bg-ibig-gradient inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10.5px] font-semibold text-white">
+              <span className="bg-ibig-gradient inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-white">
                 <Star className="h-3 w-3 fill-white text-white" />
                 5.0 в 2ГИС · 1 285 оценок
               </span>
@@ -103,7 +103,7 @@ export function StoresPage() {
                   <span className="relative z-10 flex items-center justify-center gap-1.5">
                     <span>{s.mall}</span>
                     <span
-                      className={`font-mono text-[10.5px] ${
+                      className={`font-mono text-[11px] ${
                         active ? 'text-white/85' : 'text-[#632BF0]'
                       }`}
                     >
@@ -126,7 +126,7 @@ export function StoresPage() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#632BF0]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#632BF0]">
                     {store.landmark} · {store.ratingsCount2gis}
                   </span>
                   <h2 className="mt-1 font-display text-[20px] font-semibold text-[#0F1117] sm:text-[24px]">
@@ -207,7 +207,7 @@ export function StoresPage() {
           <div className="relative overflow-hidden rounded-[28px] bg-[#0F1117] p-5 text-white sm:p-6">
             <div className="bg-obsidian-grid pointer-events-none absolute inset-0 opacity-65" />
             <div className="relative z-10">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-[#38BDF8]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#38BDF8]">
                 Единая линия iBig Store
               </span>
               <a
@@ -231,7 +231,7 @@ export function StoresPage() {
                   <span className="flex items-center gap-3">
                     <Send className="h-4 w-4 text-[#38BDF8]" />
                     <span className="flex flex-col">
-                      <span className="text-[10.5px] font-medium text-white/50">
+                      <span className="text-[11px] font-medium text-white/50">
                         Telegram-менеджер
                       </span>
                       <span className="font-mono text-[13.5px] font-semibold text-white">
@@ -263,7 +263,7 @@ export function StoresPage() {
                       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                     </svg>
                     <span className="flex flex-col">
-                      <span className="text-[10.5px] font-medium text-white/50">
+                      <span className="text-[11px] font-medium text-white/50">
                         Instagram · {BRAND_CONTACTS.instagramFollowers} подписчиков
                       </span>
                       <span className="font-mono text-[13.5px] font-semibold text-white">
@@ -283,7 +283,7 @@ export function StoresPage() {
                   <span className="flex items-center gap-3">
                     <Sparkles className="h-4 w-4 text-[#4ADE80]" />
                     <span className="flex flex-col">
-                      <span className="text-[10.5px] font-medium text-white/50">
+                      <span className="text-[11px] font-medium text-white/50">
                         Бонусная программа UDS
                       </span>
                       <span className="font-mono text-[13.5px] font-semibold text-white">

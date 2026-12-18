@@ -34,6 +34,8 @@ import { AnimatedPrice } from '../components/AnimatedPrice'
 import { ProductCard } from '../components/ProductCard'
 import { RevealSection } from '../components/RevealSection'
 import { AppleL2Modal } from '../components/AppleL2Modal'
+import { ModalPortal } from '../components/ModalPortal'
+import { useScrollLock } from '../lib/useScrollLock'
 import {
   APPLE_EASE,
   PAGE_VARIANTS,
@@ -68,6 +70,17 @@ export function ProductDetailPage() {
   const [zoomOpen, setZoomOpen] = useState(false)
   const [featureModalOpen, setFeatureModalOpen] = useState(false)
   const [addedFeedback, setAddedFeedback] = useState(false)
+
+  useScrollLock(zoomOpen)
+
+  useEffect(() => {
+    if (!zoomOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [zoomOpen])
 
   useEffect(() => {
     setColorIdx(0)
@@ -209,9 +222,9 @@ export function ProductDetailPage() {
               else if (info.offset.x > 45 || info.velocity.x > 280) swipeColor(-1)
             }}
             onClick={() => setZoomOpen(true)}
-            className="relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-[30px] border border-[#0F1117]/[0.07] bg-[#F2F1ED] shadow-[0_16px_44px_rgba(99,43,240,0.08)]"
+            className="ibig-studio-plinth relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-[30px] border border-[#0F1117]/[0.07] shadow-[0_16px_44px_rgba(99,43,240,0.08)]"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.img
                 key={activeColor.id}
                 src={activeColor.image}
@@ -221,11 +234,11 @@ export function ProductDetailPage() {
                     ? { filter: activeColor.imageFilter }
                     : undefined
                 }
-                initial={{ opacity: 0.25, scale: 0.94 }}
+                initial={{ opacity: 0, scale: 1.015 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.25, scale: 1.03 }}
-                transition={{ duration: 0.36, ease: APPLE_EASE }}
-                className="h-full w-full object-cover select-none"
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.42, ease: APPLE_EASE }}
+                className="absolute inset-0 h-full w-full object-contain select-none"
                 draggable={false}
               />
             </AnimatePresence>
@@ -251,7 +264,7 @@ export function ProductDetailPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
-                  className="rounded-full bg-[#0F1117]/80 px-3 py-1 font-mono text-[10.5px] font-medium text-white backdrop-blur-md"
+                  className="rounded-full bg-[#0F1117]/80 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md"
                 >
                   {activeColor.name}
                 </motion.span>
@@ -411,7 +424,7 @@ export function ProductDetailPage() {
                 to="/credit"
                 className="rounded-2xl bg-[#16A34A]/10 px-3 py-2 text-right transition-colors hover:bg-[#16A34A]/16"
               >
-                <span className="block font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#15803D]">
+                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#15803D]">
                   UDS кэшбэк
                 </span>
                 <span className="text-[12px] font-bold text-[#16A34A]">
@@ -559,13 +572,13 @@ export function ProductDetailPage() {
                           {cfg.label}
                         </span>
                         {cfg.sublabel === 'Хит' && (
-                          <span className="bg-ibig-gradient rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                          <span className="bg-ibig-gradient rounded-full px-1.5 py-0.5 text-[11px] font-bold uppercase text-white">
                             Хит
                           </span>
                         )}
                       </div>
                       <span
-                        className={`mt-1 block font-mono text-[10.5px] ${
+                        className={`mt-1 block font-mono text-[11px] ${
                           active ? 'text-[#38BDF8]' : 'text-[#64687A]'
                         }`}
                       >
@@ -603,7 +616,7 @@ export function ProductDetailPage() {
                             {sim.label}
                           </span>
                           <span
-                            className={`font-mono text-[10.5px] ${
+                            className={`font-mono text-[11px] ${
                               active ? 'text-[#38BDF8]' : 'text-[#64687A]'
                             }`}
                           >
@@ -633,7 +646,7 @@ export function ProductDetailPage() {
                   <MapPin className="h-4 w-4 text-[#632BF0]" />
                   Наличие в Улан-Удэ
                 </span>
-                <span className="font-mono text-[10px] text-[#16A34A]">
+                <span className="font-mono text-[11px] text-[#16A34A]">
                   Обновлено сейчас
                 </span>
               </div>
@@ -809,7 +822,7 @@ export function ProductDetailPage() {
         <h2 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-[#0F1117] sm:text-[24px]">
           Также выбирают в iBig
         </h2>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-5 lg:grid-cols-3">
           {related.map((item) => (
             <ProductCard key={item.id} product={item} compact />
           ))}
@@ -820,7 +833,7 @@ export function ProductDetailPage() {
       <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#0F1117]/[0.09] bg-white/94 px-4 pt-3 pb-safe shadow-[0_-12px_34px_rgba(15,17,23,0.1)] backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-md items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="truncate font-mono text-[10px] text-[#64687A]">
+            <div className="truncate font-mono text-[11px] text-[#64687A]">
               {activeConfig.label} · {activeColor.name}
             </div>
             <AnimatedPrice
@@ -884,7 +897,7 @@ export function ProductDetailPage() {
               key={s.label}
               className="rounded-xl border border-white/10 bg-white/[0.04] p-3"
             >
-              <div className="font-mono text-[10px] uppercase text-white/48">
+              <div className="font-mono text-[11px] uppercase text-white/48">
                 {s.label}
               </div>
               <div className="mt-1 text-[12px] font-semibold text-white">
@@ -895,47 +908,54 @@ export function ProductDetailPage() {
         </div>
       </AppleL2Modal>
 
-      {/* Fullscreen Image Zoom Lightbox */}
-      <AnimatePresence>
-        {zoomOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
-              variants={SHEET_BACKDROP}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              onClick={() => setZoomOpen(false)}
-              className="absolute inset-0 bg-[#0F1117]/88 backdrop-blur-md"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={SPRING_SNAPPY}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-[28px] bg-[#F2F1ED]"
+      {/* Fullscreen Image Zoom Lightbox (Portaled to document.body) */}
+      <ModalPortal>
+        <AnimatePresence>
+          {zoomOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Фото ${product.name}`}
+              className="fixed inset-0 z-[65] flex items-center justify-center p-4"
             >
-              <img
-                src={activeColor.image}
-                alt={product.name}
-                style={
-                  activeColor.imageFilter
-                    ? { filter: activeColor.imageFilter }
-                    : undefined
-                }
-                className="aspect-square w-full object-cover"
-              />
-              <button
-                type="button"
+              <motion.div
+                variants={SHEET_BACKDROP}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
                 onClick={() => setZoomOpen(false)}
-                aria-label="Закрыть просмотр"
-                className="absolute right-3.5 top-3.5 flex h-10 w-10 items-center justify-center rounded-full bg-[#0F1117] text-white"
+                className="absolute inset-0 bg-[#0F1117]/88 backdrop-blur-md"
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={SPRING_SNAPPY}
+                className="ibig-studio-plinth relative z-10 w-full max-w-xl overflow-hidden rounded-[28px]"
               >
-                <X className="h-5 w-5" />
-              </button>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                <img
+                  src={activeColor.image}
+                  alt={product.name}
+                  style={
+                    activeColor.imageFilter
+                      ? { filter: activeColor.imageFilter }
+                      : undefined
+                  }
+                  className="aspect-square w-full object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(false)}
+                  aria-label="Закрыть просмотр"
+                  className="absolute right-3.5 top-3.5 flex h-10 w-10 items-center justify-center rounded-full bg-[#0F1117] text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
     </motion.div>
   )
 }

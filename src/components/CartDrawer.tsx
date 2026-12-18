@@ -14,6 +14,7 @@ import { useStore } from '../context/StoreContext'
 import { formatPrice } from '../data/catalog'
 import { BOTTOM_SHEET, SHEET_BACKDROP, SPRING_SNAPPY } from '../lib/motion'
 import { useScrollLock } from '../lib/useScrollLock'
+import { ModalPortal } from './ModalPortal'
 import { AnimatedPrice } from './AnimatedPrice'
 
 export function CartDrawer() {
@@ -48,8 +49,9 @@ export function CartDrawer() {
   const cashSavings = Math.max(0, cartRegularSubtotal - cartCashSubtotal)
 
   return (
-    <AnimatePresence>
-      {isCartDrawerOpen && (
+    <ModalPortal>
+      <AnimatePresence>
+        {isCartDrawerOpen && (
         <div
           role="dialog"
           aria-modal="true"
@@ -175,7 +177,7 @@ export function CartDrawer() {
                             {item.simLabel ? ` · ${item.simLabel}` : ''}
                           </p>
                           {item.addonIds.length > 0 && (
-                            <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full bg-[#632BF0]/10 px-2 py-0.5 text-[10px] font-semibold text-[#632BF0]">
+                            <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full bg-[#632BF0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#632BF0]">
                               + {item.addonIds.length} усл. настройки
                             </span>
                           )}
@@ -256,5 +258,6 @@ export function CartDrawer() {
         </div>
       )}
     </AnimatePresence>
+    </ModalPortal>
   )
 }

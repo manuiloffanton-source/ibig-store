@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { useScrollLock } from '../lib/useScrollLock'
+import { ModalPortal } from './ModalPortal'
 
 const APPLE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -37,13 +38,14 @@ export function AppleL2Modal({
   }, [open, onClose])
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"
-        >
+    <ModalPortal>
+      <AnimatePresence>
+        {open && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"
+          >
           {/* Blurred Scrim */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -77,8 +79,8 @@ export function AppleL2Modal({
             transition={{ duration: 0.44, ease: APPLE_EASE }}
             className="relative z-10 flex max-h-[82dvh] w-full max-w-[480px] flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#12141D] text-white shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
           >
-            <div className="flex-1 overflow-y-auto p-5 pb-20 sm:p-7 sm:pb-24">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#38BDF8]">
+            <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain p-5 pb-28 sm:p-7 sm:pb-32">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
                 {eyebrow}
               </span>
@@ -89,8 +91,8 @@ export function AppleL2Modal({
               <div className="mt-4">{children}</div>
             </div>
 
-            {/* Apple Floating Bottom-Center Circular × Button with soft fade mask */}
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex justify-center bg-gradient-to-t from-[#12141D] via-[#12141D]/88 to-transparent pb-4 pt-10">
+            {/* Apple Floating Bottom-Center Circular × Button with deep soft fade mask */}
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex justify-center bg-gradient-to-t from-[#12141D] via-[#12141D]/96 to-transparent pb-4 pt-14">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.08 }}
@@ -106,5 +108,6 @@ export function AppleL2Modal({
         </div>
       )}
     </AnimatePresence>
+    </ModalPortal>
   )
 }

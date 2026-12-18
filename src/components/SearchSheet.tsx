@@ -6,6 +6,7 @@ import { useStore } from '../context/StoreContext'
 import { formatPrice, PRODUCTS } from '../data/catalog'
 import { EASE_EDITORIAL, SHEET_BACKDROP } from '../lib/motion'
 import { useScrollLock } from '../lib/useScrollLock'
+import { ModalPortal } from './ModalPortal'
 
 const QUICK_TAGS = ['iPhone 18', 'MacBook M5', 'Dyson', 'Watch Ultra', 'PS5', 'Steam Deck']
 
@@ -52,9 +53,15 @@ export function SearchSheet() {
   }, [query])
 
   return (
-    <AnimatePresence>
-      {isSearchOpen && (
-        <div className="fixed inset-0 z-[60] flex items-start justify-center p-3 pt-4 sm:pt-14">
+    <ModalPortal>
+      <AnimatePresence>
+        {isSearchOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Поиск по каталогу"
+            className="fixed inset-0 z-[60] flex items-start justify-center p-3 pt-4 sm:pt-14"
+          >
           <motion.div
             variants={SHEET_BACKDROP}
             initial="hidden"
@@ -140,7 +147,7 @@ export function SearchSheet() {
                         <div className="tabular-nums text-[13px] font-bold text-[#0F1117]">
                           {formatPrice(product.cashPrice)}
                         </div>
-                        <span className="font-mono text-[10px] text-[#16A34A]">
+                        <span className="font-mono text-[11px] text-[#16A34A]">
                           в наличии
                         </span>
                       </div>
@@ -177,5 +184,6 @@ export function SearchSheet() {
         </div>
       )}
     </AnimatePresence>
+    </ModalPortal>
   )
 }

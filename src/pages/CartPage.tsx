@@ -146,7 +146,7 @@ export function CartPage() {
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7DD3FC]">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7DD3FC]">
                     Самовывоз из магазина
                   </div>
                   <div className="mt-0.5 font-display text-[15px] font-semibold text-white">
@@ -280,7 +280,7 @@ export function CartPage() {
     >
       <div className="flex items-end justify-between">
         <div>
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-[#632BF0]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#632BF0]">
             Бесплатный резерв на 24 часа
           </span>
           <h1 className="mt-1 font-display text-[24px] font-semibold tracking-[-0.03em] text-[#0F1117] sm:text-[32px]">
@@ -438,7 +438,7 @@ export function CartPage() {
                         {store.mall}
                       </span>
                       <span
-                        className={`shrink-0 font-mono text-[10px] ${
+                        className={`shrink-0 font-mono text-[11px] ${
                           active ? 'text-[#4ADE80]' : 'text-[#16A34A]'
                         }`}
                       >
@@ -453,7 +453,7 @@ export function CartPage() {
                       {store.address.replace('г. Улан-Удэ, ', '')} · {store.floor}
                     </div>
                     <div
-                      className={`mt-1.5 font-mono text-[10px] ${
+                      className={`mt-1.5 font-mono text-[11px] ${
                         active ? 'text-[#38BDF8]' : 'text-[#632BF0]'
                       }`}
                     >

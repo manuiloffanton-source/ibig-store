@@ -13,15 +13,15 @@ export function RevealSection({
   children,
   className = '',
   delay = 0,
-  y = 24,
+  y = 18,
 }: RevealSectionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.14 }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.56,
+        duration: 0.52,
         delay,
         ease: EASE_EDITORIAL,
       }}

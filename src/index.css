@@ -54,7 +54,7 @@
   padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 
-/* Signature iBig Violet -> Cyan Gradient Utilities */
+/* Signature iBig Violet -> Cyan Gradient & Architectural Light Utilities */
 .bg-ibig-gradient {
   background-image: linear-gradient(135deg, #632BF0 0%, #4640E8 52%, #29A8F5 100%);
 }
@@ -68,6 +68,56 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Signature 1px iBig Spectral Horizon (unifies studio light & obsidian graphite) */
+.ibig-spectral-horizon {
+  background-image: linear-gradient(
+    90deg,
+    transparent 2%,
+    rgba(56, 189, 248, 0.55) 26%,
+    rgba(99, 43, 240, 0.72) 55%,
+    rgba(56, 189, 248, 0.35) 82%,
+    transparent 98%
+  );
+}
+
+/* Unified Studio Gallery Plinth with subtle directional overhead track light */
+.ibig-studio-plinth {
+  background-color: #EFEEE9;
+  background-image: radial-gradient(
+    ellipse 85% 65% at 50% 6%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(239, 238, 233, 0) 70%
+  );
+}
+
+/* Soft 4-edge studio feather applied strictly to exact square photo bounds (zero device crop, zero seam) */
+.ibig-stage-feather {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, black 13%, black 87%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, black 13%, black 87%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Soft right-edge fade for horizontal scrollable rails on mobile */
+.rail-fade-right {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    black 88%,
+    transparent 100%
+  );
 }
 
 /* Pure GPU-composited animations (zero layout/paint cost) */

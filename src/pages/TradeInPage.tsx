@@ -127,7 +127,7 @@ export function TradeInPage() {
       className="mx-auto max-w-6xl px-3.5 pt-4 sm:px-6 sm:pt-7"
     >
       <div className="max-w-2xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#632BF0]/12 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#632BF0]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#632BF0]/12 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#632BF0]">
           <ArrowLeftRight className="h-3.5 w-3.5" />
           Trade-in · бонус до +10 000 ₽
         </span>
@@ -148,7 +148,7 @@ export function TradeInPage() {
               <h2 className="font-display text-[15px] font-semibold text-[#0F1117]">
                 1. Что сдаёте в обмен?
               </h2>
-              <span className="font-mono text-[10.5px] text-[#632BF0]">
+              <span className="font-mono text-[11px] text-[#632BF0]">
                 {model.category}
               </span>
             </div>
@@ -174,7 +174,7 @@ export function TradeInPage() {
                       {m.name}
                     </div>
                     <div
-                      className={`mt-1 font-mono text-[10px] ${
+                      className={`mt-1 font-mono text-[11px] ${
                         active ? 'text-[#38BDF8]' : 'text-[#64687A]'
                       }`}
                     >
@@ -296,7 +296,7 @@ export function TradeInPage() {
             <h2 className="font-display text-[15px] font-semibold text-[#0F1117]">
               4. На что хотите обменять?
             </h2>
-            <div className="mt-3 flex max-w-full gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+            <div className="rail-fade-right mt-3 flex max-w-full gap-2.5 overflow-x-auto pb-1 pr-6 no-scrollbar">
               {PRODUCTS.map((p, idx) => {
                 const active = idx === targetProductIdx
                 return (
@@ -320,7 +320,7 @@ export function TradeInPage() {
                       {p.shortName}
                     </span>
                     <span
-                      className={`font-mono text-[10.5px] ${
+                      className={`font-mono text-[11px] ${
                         active ? 'text-[#38BDF8]' : 'text-[#64687A]'
                       }`}
                     >
@@ -347,7 +347,7 @@ export function TradeInPage() {
 
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/25 bg-[#38BDF8]/12 px-3 py-1 font-mono text-[10.5px] text-[#7DD3FC]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/25 bg-[#38BDF8]/12 px-3 py-1 font-mono text-[11px] text-[#7DD3FC]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Предварительный расчёт
                 </span>
@@ -378,7 +378,7 @@ export function TradeInPage() {
 
               <div className="mt-4 flex items-baseline justify-between gap-2">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-white/55">
                     Ваша итоговая скидка
                   </span>
                   <AnimatedPrice

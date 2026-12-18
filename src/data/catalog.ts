@@ -481,7 +481,7 @@ export const PRODUCTS: Product[] = [
     regularPrice: 38995,
     discountPercent: 15,
     featuredInHero: true,
-    heroEyebrow: 'Идеальный подарок · 100% оригинал',
+    heroEyebrow: 'Идеальный подарок · Оригинал',
     heroPitch:
       'Сушит и выпрямляет волосы направленным потоком воздуха без перегрева. В фирменном пакете iBig — готовый подарок прямо сегодня.',
     heroGlow:

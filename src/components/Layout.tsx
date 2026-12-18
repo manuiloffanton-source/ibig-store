@@ -18,6 +18,7 @@ import { IBigLogo } from './IBigLogo'
 import { CartDrawer } from './CartDrawer'
 import { SearchSheet } from './SearchSheet'
 import { MobileMenuSheet } from './MobileMenuSheet'
+import { ModalPortal } from './ModalPortal'
 import { useStore } from '../context/StoreContext'
 import { BRAND_CONTACTS, STORES } from '../data/catalog'
 import { SPRING_BOUNCE, SPRING_SNAPPY } from '../lib/motion'
@@ -58,7 +59,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     if (pathname !== '/favorites') {
       lastNonFavPath.current = pathname
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     if (pathname === '/cart' || pathname === '/favorites') {
       dismissToast()
     }
@@ -125,7 +125,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.4, opacity: 0 }}
                   transition={SPRING_BOUNCE}
-                  className="bg-ibig-gradient absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-mono text-[9.5px] font-bold text-white ring-2 ring-[#F4F6FB]"
+                  className="bg-ibig-gradient absolute -right-1 -top-1 flex h-[19px] min-w-[19px] items-center justify-center rounded-full px-1 font-mono text-[11px] font-bold leading-none text-white ring-2 ring-[#F4F6FB]"
                 >
                   {favCount}
                 </motion.span>
@@ -159,7 +159,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.4, opacity: 0 }}
                   transition={SPRING_BOUNCE}
-                  className="bg-ibig-gradient absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-mono text-[9.5px] font-bold text-white ring-2 ring-[#F4F6FB]"
+                  className="bg-ibig-gradient absolute -right-1 -top-1 flex h-[19px] min-w-[19px] items-center justify-center rounded-full px-1 font-mono text-[11px] font-bold leading-none text-white ring-2 ring-[#F4F6FB]"
                 >
                   {cartCount}
                 </motion.span>
@@ -237,7 +237,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               <Heart className="h-4 w-4" />
               {favCount > 0 && (
-                <span className="bg-ibig-gradient absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold text-white">
+                <span className="bg-ibig-gradient absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[11px] font-bold text-white">
                   {favCount}
                 </span>
               )}
@@ -273,8 +273,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Flagship Graphite Footer */}
-      <footer className="relative mt-16 overflow-hidden bg-[#0B0D14] pb-28 text-white lg:pb-12">
+      {/* Flagship Graphite Footer with Architectural Horizon Transition */}
+      <footer className="relative mt-14 overflow-hidden rounded-t-[32px] bg-[#0B0D14] pb-28 text-white shadow-[0_-18px_50px_rgba(11,13,20,0.12)] sm:mt-16 sm:rounded-t-[40px] lg:pb-12">
+        {/* Signature iBig 1px Spectral Horizon Hairline */}
+        <div
+          aria-hidden="true"
+          className="ibig-spectral-horizon pointer-events-none absolute left-0 right-0 top-0 h-[1.5px]"
+        />
         <div
           className="pointer-events-none absolute -top-24 left-1/2 h-52 w-[480px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
           style={{
@@ -372,7 +377,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <div key={store.id} className="text-[13px]">
                     <div className="flex items-center gap-2 font-semibold text-white">
                       <span>{store.mall}</span>
-                      <span className="rounded-full bg-[#632BF0]/30 px-2 py-0.5 font-mono text-[10px] text-[#C4B5FD]">
+                      <span className="rounded-full bg-[#632BF0]/30 px-2 py-0.5 font-mono text-[11px] text-[#C4B5FD]">
                         ★ {store.rating2gis}
                       </span>
                     </div>
@@ -433,42 +438,44 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Floating Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            key={toast.id}
-            initial={{ opacity: 0, y: 26, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.94 }}
-            transition={SPRING_SNAPPY}
-            className="fixed bottom-24 left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-[#38BDF8]/25 bg-[#0F1117]/95 px-4 py-3 text-white shadow-[0_14px_40px_rgba(99,43,240,0.28)] backdrop-blur-md lg:bottom-6"
-          >
-            <div className="min-w-0">
-              <div className="truncate text-[13px] font-semibold">
-                {toast.title}
-              </div>
-              {toast.subtitle && (
-                <div className="truncate text-[11px] text-white/65">
-                  {toast.subtitle}
+      {/* Floating Toast (Portaled above all drawers/modals) */}
+      <ModalPortal>
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              key={toast.id}
+              initial={{ opacity: 0, y: 26, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={SPRING_SNAPPY}
+              className="fixed bottom-24 left-4 right-4 z-[75] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-[#38BDF8]/25 bg-[#0F1117]/95 px-4 py-3 text-white shadow-[0_14px_40px_rgba(99,43,240,0.28)] backdrop-blur-md lg:bottom-6"
+            >
+              <div className="min-w-0">
+                <div className="truncate text-[13px] font-semibold">
+                  {toast.title}
                 </div>
+                {toast.subtitle && (
+                  <div className="truncate text-[11.5px] text-white/68">
+                    {toast.subtitle}
+                  </div>
+                )}
+              </div>
+              {toast.actionLabel && toast.onAction && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    dismissToast()
+                    toast.onAction?.()
+                  }}
+                  className="bg-ibig-gradient shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-white active:scale-95"
+                >
+                  {toast.actionLabel}
+                </button>
               )}
-            </div>
-            {toast.actionLabel && toast.onAction && (
-              <button
-                type="button"
-                onClick={() => {
-                  dismissToast()
-                  toast.onAction?.()
-                }}
-                className="bg-ibig-gradient shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-white active:scale-95"
-              >
-                {toast.actionLabel}
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
 
       {/* =====================================================
           4-ITEM FLOATING MOBILE BOTTOM NAV:
@@ -505,7 +512,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 strokeWidth={pathname === '/' ? 2.3 : 1.9}
               />
               <span
-                className={`relative z-10 text-[10.5px] font-medium ${
+                className={`relative z-10 text-[11px] font-medium ${
                   pathname === '/' && !isMenuOpen && !isSearchOpen
                     ? 'text-white'
                     : 'text-white/60'
@@ -540,7 +547,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 strokeWidth={pathname.startsWith('/catalog') ? 2.3 : 1.9}
               />
               <span
-                className={`relative z-10 text-[10.5px] font-medium ${
+                className={`relative z-10 text-[11px] font-medium ${
                   pathname.startsWith('/catalog') && !isMenuOpen && !isSearchOpen
                     ? 'text-white'
                     : 'text-white/60'
@@ -573,7 +580,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 strokeWidth={isSearchOpen ? 2.3 : 1.9}
               />
               <span
-                className={`relative z-10 text-[10.5px] font-medium ${
+                className={`relative z-10 text-[11px] font-medium ${
                   isSearchOpen ? 'text-white' : 'text-white/60'
                 }`}
               >
@@ -605,7 +612,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </span>
               <span
-                className={`relative z-10 text-[10.5px] font-medium ${
+                className={`relative z-10 text-[11px] font-medium ${
                   isMenuOpen ? 'text-white' : 'text-white/60'
                 }`}
               >

@@ -58,7 +58,7 @@ export function CreditPage() {
       className="mx-auto max-w-6xl px-3.5 pt-4 sm:px-6 sm:pt-7"
     >
       <div className="max-w-2xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#632BF0]/12 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#632BF0]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#632BF0]/12 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#632BF0]">
           <CreditCard className="h-3.5 w-3.5" />
           FINBOX · Рассрочка, кредит и UDS
         </span>
@@ -73,18 +73,18 @@ export function CreditPage() {
       {/* Main Split: FINBOX Calculator + UDS Digital Card */}
       <div className="mt-6 grid gap-5 lg:grid-cols-12">
         <section className="min-w-0 rounded-[28px] border border-[#0F1117]/[0.07] bg-white p-5 shadow-2xs sm:p-6 lg:col-span-7">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#632BF0]/10 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#632BF0]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#632BF0]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#632BF0]">
               <CreditCard className="h-3.5 w-3.5" />
               Калькулятор FINBOX
             </span>
-            <span className="text-[11.5px] text-[#64687A]">
+            <span className="whitespace-nowrap text-[11.5px] text-[#64687A]">
               Т-Банк · Альфа · Почта Банк
             </span>
           </div>
 
-          {/* Preset Product Pills */}
-          <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          {/* Preset Product Pills with Soft Edge Fade */}
+          <div className="rail-fade-right mt-4 flex gap-1.5 overflow-x-auto pb-1 pr-6 no-scrollbar">
             {PRODUCTS.slice(0, 4).map((p) => (
               <button
                 key={p.id}
@@ -120,7 +120,7 @@ export function CreditPage() {
               className="ibig-slider mt-3"
               aria-label="Сумма кредита FINBOX"
             />
-            <div className="mt-1.5 flex justify-between font-mono text-[10px] text-[#64687A]">
+            <div className="mt-1.5 flex justify-between font-mono text-[11px] text-[#64687A]">
               <span>20 000 ₽</span>
               <span>135 000 ₽</span>
               <span>250 000 ₽</span>
@@ -157,7 +157,7 @@ export function CreditPage() {
                       {t.months} мес
                     </div>
                     <div
-                      className={`relative z-10 font-mono text-[10px] ${
+                      className={`relative z-10 font-mono text-[11px] ${
                         active ? 'text-white/80' : 'text-[#64687A]'
                       }`}
                     >
@@ -228,7 +228,7 @@ export function CreditPage() {
 
             <div className="relative z-10">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white">
                   <Sparkles className="h-3 w-3" />
                   UDS · iBig Club
                 </span>

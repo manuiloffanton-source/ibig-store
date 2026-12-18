@@ -51,7 +51,7 @@ export function ReviewsMarquee() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#632BF0] shadow-2xs">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#632BF0] shadow-2xs">
                     {rev.tag}
                   </span>
                   <span className="flex items-center gap-0.5">
@@ -72,7 +72,7 @@ export function ReviewsMarquee() {
                 <span className="font-semibold text-[#0F1117]">
                   {rev.author}
                 </span>
-                <span className="font-mono text-[10px] text-[#64687A]">
+                <span className="font-mono text-[11px] text-[#64687A]">
                   {rev.branch} · {rev.date}
                 </span>
               </div>

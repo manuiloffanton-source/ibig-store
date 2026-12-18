@@ -18,6 +18,7 @@ import { BRAND_CONTACTS } from '../data/catalog'
 import { IBigLogo } from './IBigLogo'
 import { APPLE_EASE } from '../lib/motion'
 import { useScrollLock } from '../lib/useScrollLock'
+import { ModalPortal } from './ModalPortal'
 
 const MENU_ITEMS = [
   {
@@ -37,14 +38,14 @@ const MENU_ITEMS = [
   {
     to: '/service',
     title: 'ibig-service · Ремонт',
-    sub: 'Ремонт 4.9 ★ · банки iOS · подменный iPhone',
+    sub: 'Рейтинг 4.9 ★ · банки iOS · подменный iPhone',
     icon: Wrench,
     grad: 'from-[#0284C7] to-[#38BDF8]',
   },
   {
     to: '/stores',
     title: 'Магазины и 2ГИС',
-    sub: 'КТК GALAXY · ТРЦ FORUM · 5.0 ★ (1 285 оценок)',
+    sub: 'КТК GALAXY и ТРЦ FORUM · 5.0 ★ в 2ГИС',
     icon: MapPin,
     grad: 'from-[#16A34A] to-[#38BDF8]',
   },
@@ -89,26 +90,30 @@ export function MobileMenuSheet() {
   }, [isMenuOpen, setMenuOpen])
 
   return (
-    <AnimatePresence>
-      {isMenuOpen && (
-        <motion.div
-          key="apple-mobile-menu"
-          initial={{
-            opacity: 0,
-            clipPath: 'inset(0% 0% 100% 0% round 0px)',
-          }}
-          animate={{
-            opacity: 1,
-            clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          }}
-          exit={{
-            opacity: 0,
-            clipPath: 'inset(0% 0% 100% 0% round 0px)',
-            transition: { duration: 0.34, ease: APPLE_EASE },
-          }}
-          transition={{ duration: 0.44, ease: APPLE_EASE }}
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#0A0C12]/96 px-4 pb-28 pt-5 text-white backdrop-blur-2xl lg:hidden"
-        >
+    <ModalPortal>
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            key="apple-mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Меню разделов iBig Store"
+            initial={{
+              opacity: 0,
+              clipPath: 'inset(0% 0% 100% 0% round 0px)',
+            }}
+            animate={{
+              opacity: 1,
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+            }}
+            exit={{
+              opacity: 0,
+              clipPath: 'inset(0% 0% 100% 0% round 0px)',
+              transition: { duration: 0.34, ease: APPLE_EASE },
+            }}
+            transition={{ duration: 0.44, ease: APPLE_EASE }}
+            className="no-scrollbar fixed inset-0 z-[60] flex flex-col overflow-x-hidden overflow-y-auto overscroll-contain bg-[#0A0C12]/97 px-4 pb-8 pt-5 text-white backdrop-blur-2xl lg:hidden"
+          >
           {/* Ambient glow */}
           <div
             className="pointer-events-none fixed -right-20 -top-20 h-64 w-64 rounded-full opacity-40 blur-3xl"
@@ -132,7 +137,7 @@ export function MobileMenuSheet() {
             </motion.button>
           </div>
 
-          <span className="relative z-10 mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7DD3FC]">
+          <span className="relative z-10 mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#7DD3FC]">
             Разделы iBig Store
           </span>
 
@@ -179,12 +184,12 @@ export function MobileMenuSheet() {
                           {item.title}
                         </span>
                         {badgeVal > 0 && (
-                          <span className="rounded-full bg-[#38BDF8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0F1117]">
+                          <span className="rounded-full bg-[#38BDF8] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0F1117]">
                             {badgeVal}
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 truncate text-[12px] text-white/58">
+                      <p className="mt-0.5 text-[12px] leading-snug text-white/62">
                         {item.sub}
                       </p>
                     </div>
@@ -206,7 +211,7 @@ export function MobileMenuSheet() {
               href={BRAND_CONTACTS.phoneHref}
               className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-3 transition-transform active:scale-96"
             >
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/50">
+              <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">
                 <Phone className="h-3 w-3 text-[#38BDF8]" />
                 Позвонить
               </span>
@@ -221,7 +226,7 @@ export function MobileMenuSheet() {
               rel="noreferrer"
               className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-3 transition-transform active:scale-96"
             >
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/50">
+              <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">
                 <Send className="h-3 w-3 text-[#38BDF8]" />
                 Telegram
               </span>
@@ -233,5 +238,6 @@ export function MobileMenuSheet() {
         </motion.div>
       )}
     </AnimatePresence>
+    </ModalPortal>
   )
 }
