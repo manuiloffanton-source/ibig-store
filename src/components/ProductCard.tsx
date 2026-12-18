@@ -74,7 +74,6 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <motion.article
-      layout
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.985 }}
       transition={SPRING_SNAPPY}

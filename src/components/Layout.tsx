@@ -281,10 +281,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           className="ibig-spectral-horizon pointer-events-none absolute left-0 right-0 top-0 h-[1.5px]"
         />
         <div
-          className="pointer-events-none absolute -top-24 left-1/2 h-52 w-[480px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44"
           style={{
             background:
-              'linear-gradient(90deg, rgba(99,43,240,0.85), rgba(56,189,248,0.85))',
+              'radial-gradient(ellipse 72% 85% at 50% 0%, rgba(99,43,240,0.20) 0%, rgba(56,189,248,0.12) 44%, transparent 74%)',
           }}
         />
         <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 sm:px-6">

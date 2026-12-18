@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  animate,
   AnimatePresence,
   motion,
+  useInView,
   useMotionValue,
   useScroll,
   useTransform,
@@ -82,7 +84,7 @@ const HERO_STAGE_THEMES: Record<string, HeroStageTheme> = {
       'radial-gradient(ellipse 74% 58% at 84% 16%, rgba(99,43,240,0.12) 0%, rgba(56,189,248,0.10) 48%, transparent 74%)',
     consoleGlow:
       'radial-gradient(ellipse 78% 72% at 50% 0%, rgba(56,189,248,0.16) 0%, rgba(99,43,240,0.16) 50%, transparent 78%)',
-    taglineShort: 'Воздушное выпрямление · без перегрева волос',
+    taglineShort: 'Воздушное выпрямление · без перегрева',
     imgPad: 'pt-12 pb-2 px-3 sm:pt-14 sm:pb-4 lg:py-7 lg:px-5',
   },
 }
@@ -97,31 +99,31 @@ export function HomePage() {
   const [udsOpen, setUdsOpen] = useState(false)
   const [heroModalOpen, setHeroModalOpen] = useState(false)
 
-  // Inner GPU-only vertical parallax for product photo (zero fractional scale on text!)
+  // Inner GPU-only vertical parallax for product photo + offscreen autoplay pause
   const heroWrapRef = useRef<HTMLElement>(null)
+  const isHeroInView = useInView(heroWrapRef, { amount: 0.25 })
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroWrapRef,
     offset: ['start start', 'end start'],
   })
   const heroParallaxY = useTransform(heroScroll, [0, 1], [0, -18])
 
-  // Tactile horizontal drag parallax for Hero Stage
-  const dragX = useMotionValue(0)
-  const heroImgX = useTransform(dragX, [-160, 0, 160], [-18, 0, 18])
+  // Floating product-only horizontal swipe offset (outer studio frame stays 100% anchored!)
+  const heroImgX = useMotionValue(0)
 
   const heroProduct = HERO_PRODUCTS[heroIdx] ?? HERO_PRODUCTS[0]
   const stageTheme = HERO_STAGE_THEMES[heroProduct.id] ?? DEFAULT_STAGE_THEME
   const storeStatus = isStoreCurrentlyOpen()
 
-  // Smooth auto-advance timer (pauses cleanly when overview modal is open)
+  // Smooth auto-advance timer (pauses cleanly when Hero is offscreen or modal is open)
   useEffect(() => {
-    if (heroModalOpen) return
+    if (heroModalOpen || !isHeroInView) return
     const timer = window.setTimeout(() => {
       setHeroDir(1)
       setHeroIdx((prev) => (prev + 1) % HERO_PRODUCTS.length)
     }, AUTOPLAY_MS)
     return () => window.clearTimeout(timer)
-  }, [heroIdx, heroModalOpen])
+  }, [heroIdx, heroModalOpen, isHeroInView])
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === 'all') return PRODUCTS
@@ -250,18 +252,23 @@ export function HomePage() {
         className="relative overflow-hidden rounded-[30px] border border-[#0F1117]/[0.08] bg-[#0B0D14] text-white shadow-[0_24px_64px_rgba(11,13,20,0.22)] sm:rounded-[34px]"
       >
         <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.12}
-          style={{ x: dragX }}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -42 || info.velocity.x < -280) {
+          style={{ touchAction: 'pan-y' }}
+          onPan={(_, info) => {
+            if (Math.abs(info.offset.x) > Math.abs(info.offset.y) * 0.75) {
+              const damped = Math.max(-44, Math.min(44, info.offset.x * 0.36))
+              heroImgX.set(damped)
+            }
+          }}
+          onPanEnd={(_, info) => {
+            animate(heroImgX, 0, SPRING_SNAPPY)
+            if (Math.abs(info.offset.x) <= Math.abs(info.offset.y) * 0.85) return
+            if (info.offset.x < -36 || info.velocity.x < -260) {
               cycleHero(1)
-            } else if (info.offset.x > 42 || info.velocity.x > 280) {
+            } else if (info.offset.x > 36 || info.velocity.x > 260) {
               cycleHero(-1)
             }
           }}
-          className="grid cursor-grab active:cursor-grabbing lg:grid-cols-12"
+          className="grid select-none lg:grid-cols-12"
         >
           {/* 1. SEAMLESS LUMINOUS STUDIO CYCLORAMA BAY (Uncropped Product Hero, Zero Seam!) */}
           <div className="relative order-1 h-[228px] overflow-hidden min-[375px]:h-[246px] sm:h-[330px] lg:order-2 lg:col-span-6 lg:h-auto lg:min-h-[460px]">
@@ -431,16 +438,17 @@ export function HomePage() {
               />
             </AnimatePresence>
 
-            {/* Continuous Cross-Dissolve Copy & Pricing */}
+            {/* Continuous Cross-Dissolve Copy & Pricing (CSS Grid single-cell stack: 0.0px layout shift!) */}
             <div className="relative z-10 min-w-0">
-              <div className="relative min-h-[122px] sm:min-h-[176px] lg:min-h-[225px]">
+              <div className="grid min-h-[126px] sm:min-h-[176px] lg:min-h-[225px]">
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={`copy-${heroProduct.id}`}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8, position: 'absolute', inset: 0 }}
-                    transition={{ duration: 0.42, ease: APPLE_EASE }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.38, ease: APPLE_EASE }}
+                    className="col-start-1 row-start-1"
                   >
                     {/* Eyebrow + Index */}
                     <div className="flex items-center justify-between gap-2">
@@ -549,7 +557,7 @@ export function HomePage() {
                               : 'w-2 bg-white/35 hover:bg-white/60'
                           }`}
                         >
-                          {active && (
+                          {active && isHeroInView && (
                             <motion.span
                               key={`fill-${heroIdx}`}
                               initial={{ scaleX: 0 }}
@@ -635,9 +643,8 @@ export function HomePage() {
           })}
         </div>
 
-        {/* 2-col Mobile / 3-col Desktop Product Grid */}
+        {/* 2-col Mobile / 3-col Desktop Product Grid (stable without phantom FLIP layout jumps) */}
         <motion.div
-          layout
           variants={STAGGER_CONTAINER}
           initial="hidden"
           whileInView="visible"
@@ -645,7 +652,7 @@ export function HomePage() {
           className="mt-4 grid grid-cols-2 gap-2.5 min-[375px]:gap-3 sm:gap-5 lg:grid-cols-3"
         >
           {filteredProducts.map((product) => (
-            <motion.div key={product.id} variants={FADE_UP_ITEM} layout className="h-full min-w-0">
+            <motion.div key={product.id} variants={FADE_UP_ITEM} className="h-full min-w-0">
               <ProductCard product={product} compact />
             </motion.div>
           ))}
