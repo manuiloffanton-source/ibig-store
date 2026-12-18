@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -30,6 +30,8 @@ export function CartDrawer() {
     updateQuantity,
     removeFromCart,
   } = useStore()
+
+  const dragControls = useDragControls()
 
   useScrollLock(isCartDrawerOpen)
 
@@ -72,17 +74,23 @@ export function CartDrawer() {
             animate="visible"
             exit="exit"
             drag="y"
+            dragControls={dragControls}
+            dragListener={false}
             dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.45 }}
+            dragElastic={{ top: 0, bottom: 0.35 }}
             onDragEnd={(_, info) => {
-              if (info.offset.y > 110 || info.velocity.y > 480) {
+              if (info.offset.y > 120 || info.velocity.y > 550) {
                 setCartDrawerOpen(false)
               }
             }}
             className="relative z-10 flex max-h-[88dvh] w-full flex-col rounded-t-[30px] bg-[#F4F6FB] shadow-2xl sm:max-h-dvh sm:max-w-[430px] sm:rounded-none sm:rounded-l-[30px]"
           >
-            <div className="flex justify-center pt-2.5 sm:hidden">
-              <span className="h-1 w-11 rounded-full bg-[#0F1117]/18" />
+            <div
+              onPointerDown={(e) => dragControls.start(e)}
+              aria-label="Потяните вниз, чтобы закрыть корзину"
+              className="flex cursor-grab touch-none justify-center pb-2 pt-3 active:cursor-grabbing sm:hidden"
+            >
+              <span className="h-1 w-11 rounded-full bg-[#0F1117]/20" />
             </div>
 
             <div className="flex items-center justify-between border-b border-[#0F1117]/[0.08] px-5 py-4">
